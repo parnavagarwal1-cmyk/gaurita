@@ -51,10 +51,13 @@
 .memory.m4{background-image:url(assets/river-21.jpg)}
 .memory.m5{background-image:url(assets/river-22.jpg)}
 .memory:is(.m1,.m2,.m3,.m4,.m5){background-position:center;background-size:cover}
-.snap.memory.m1{background-position:36% center}
-.snap.memory.m3{background-position:center 25%}
+.snap.memory.m1{background-size:316% auto;background-position:31% 57%}
+.snap.memory.m2{background-size:338% auto;background-position:52% 75%}
+.snap.memory.m3{background-size:110% auto;background-position:50% 13%}
+.snap.memory.m4{background-size:182% auto;background-position:46% 80%}
+.snap.memory.m5{background-size:175% auto;background-position:48% 79%}
 .portrait{width:min(84%,600px);aspect-ratio:1066/1600;margin:auto}
-.portrait>.memory.m3{background-size:cover;background-position:center}
+.portrait>.memory.m3{background-size:108% auto;background-position:50% 22%}
 #full{aspect-ratio:4/5;background-size:contain}
 #lightbox{width:min(94vw,70svh,760px);background:#221009}
 .kin{max-width:930px;margin:auto;background:#fff9ee;border:1px solid #c89352;outline:1px solid #c89352;outline-offset:5px;padding:clamp(26px,5vw,56px) 4%;font:500 clamp(17px,2vw,22px)/1.42 var(--ser)}
@@ -75,5 +78,3 @@
 @media(min-width:821px){.message #tale{font-size:3.2cqw}}
 @media(max-width:600px){.branches{display:block}.branches section+section{border:none;border-top:1px solid #ce9d60;margin:24px auto 0;padding-top:24px}.regards p{margin:.7em 0}#form .row{flex-direction:column}#picks{column-gap:6px}}
 @media(max-width:375px){#picks{grid-template-columns:1fr}}
-
-
