@@ -103,8 +103,16 @@ $('#all').onchange=()=>{picks.forEach(q=>q.checked=$('#all').checked);$('#proble
 $('#picks').onchange=()=>{
  $('#all').checked=picks.every(q=>q.checked);$('#all').indeterminate=!$('#all').checked&&picks.some(q=>q.checked);$('#problem').textContent=''
 };
-$('#form').onsubmit=event=>{
+const sheetUrl=window.GAURITA_RSVP;
+let previousReply,receiptId,saving=false;
+if(sheetUrl){
+ $('#form small').textContent='Your RSVP is saved to the hosts’ private guest list before WhatsApp opens. Tap Send there to share a copy.';
+ $('#form button').textContent='Save RSVP & open WhatsApp ↗';
+}
+$('#form').onsubmit=async event=>{
  event.preventDefault();
+ if(saving)return;
+ const form=event.currentTarget;
  const guest=event.currentTarget.elements.guest.value.trim();
  const attending=$('#reply').value==='yes', total=Number($('#guests').value);
  const selected=picks.filter(box=>box.checked).map(box=>box.value);
@@ -118,7 +126,38 @@ $('#form').onsubmit=event=>{
  }else{
   lines.push('I won’t be able to attend. Sending you both my love and best wishes!');
  }
- window.location.assign('https://wa.me/'+window.GAURITA_WHATSAPP+'?text='+encodeURIComponent(lines.join('\n')));
+ const chat='https://wa.me/'+window.GAURITA_WHATSAPP+'?text='+encodeURIComponent(lines.join('\n'));
+ if(sheetUrl){
+  const data=JSON.stringify({guest,reply:attending?'Attending':'Declined',total:attending?total:0,
+   events:picks.map(box=>attending&&box.checked?'1':'0').join('')});
+  if(data!==previousReply){
+   receiptId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+   previousReply=data;
+  }
+  const controls=Array.from(form.elements);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  saving=true;
+  controls.forEach(el=>el.disabled=true);
+  status.textContent='Saving your RSVP…';
+  try{
+   const response=await fetch(sheetUrl,{method:'POST',credentials:'omit',signal:controller.signal,
+    body:new URLSearchParams({id:receiptId,data})});
+   const result=await response.json();
+   if(!response.ok||result.ok!==true||result.id!==receiptId)throw Error('Unconfirmed RSVP');
+   status.textContent='RSVP saved. Opening WhatsApp…';
+  }catch{
+   const fallback=node('a','under','Open WhatsApp directly');
+   fallback.href=chat;
+   status.replaceChildren('We couldn’t confirm your RSVP. Please retry or ',fallback);
+   return;
+  }finally{
+   clearTimeout(timer);
+   controls.forEach(el=>el.disabled=false);
+   saving=false;
+  }
+ }
+ window.location.assign(chat);
 };
 let count=['Days','Hours','Minutes','Seconds'].map(name=>{let p=node('div'),n=node('span');p.append(n,node('small','',name));$('#clock').append(p);return n});
 function countdown(){
