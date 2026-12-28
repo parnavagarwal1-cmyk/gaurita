@@ -46,8 +46,8 @@
 .family-crest{width:79%;display:block;margin:auto;mix-blend-mode:multiply}
 .message #tale{width:100%;margin:3cqw auto 0;font-size:4.42cqw;line-height:1.23;text-wrap:balance}
 .memory.m1{background-image:url(assets/orchha-portrait.webp)}
-.memory.m2{background-image:url(assets/wedding.webp)}
-.memory.m3{background-image:url(assets/together.webp)}
+.memory.m2{background-image:url(assets/wedding-portrait.webp)}
+.memory.m3{background-image:url(assets/courtyard-dance.webp)}
 .memory:is(.m1,.m2,.m3){background-position:center;background-size:cover}
 .portrait{width:min(84%,640px);aspect-ratio:4/5;margin:auto}
 .portrait>.memory.m2{background-size:cover;background-position:center}
