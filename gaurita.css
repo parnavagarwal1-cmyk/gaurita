@@ -1,4 +1,4 @@
-/* The full-size evening portrait stays untouched in the album. */
+/* Evening portrait on the opening screen. */
 [data-wait] *,[data-defer],[data-defer] *,[data-defer]::before,[data-defer] ::before,[data-defer] ::after{background-image:none!important}
 #entry{background:#1f100a;color:#fff1d5}
 #entry picture{width:65%;overflow:hidden}
@@ -45,12 +45,16 @@
 .message{width:75%;margin-top:3cqw}
 .family-crest{width:79%;display:block;margin:auto;mix-blend-mode:multiply}
 .message #tale{width:100%;margin:3cqw auto 0;font-size:4.42cqw;line-height:1.23;text-wrap:balance}
-.memory.m1{background-image:url(assets/orchha-portrait.webp)}
-.memory.m2{background-image:url(assets/wedding-portrait.webp)}
-.memory.m3{background-image:url(assets/courtyard-dance.webp)}
-.memory:is(.m1,.m2,.m3){background-position:center;background-size:cover}
-.portrait{width:min(84%,640px);aspect-ratio:4/5;margin:auto}
-.portrait>.memory.m2{background-size:cover;background-position:center}
+.memory.m1{background-image:url(assets/river-18.jpg)}
+.memory.m2{background-image:url(assets/river-19.jpg)}
+.memory.m3{background-image:url(assets/river-20.jpg)}
+.memory.m4{background-image:url(assets/river-21.jpg)}
+.memory.m5{background-image:url(assets/river-22.jpg)}
+.memory:is(.m1,.m2,.m3,.m4,.m5){background-position:center;background-size:cover}
+.snap.memory.m1{background-position:36% center}
+.snap.memory.m3{background-position:center 25%}
+.portrait{width:min(84%,600px);aspect-ratio:1066/1600;margin:auto}
+.portrait>.memory.m3{background-size:cover;background-position:center}
 #full{aspect-ratio:4/5;background-size:contain}
 #lightbox{width:min(94vw,70svh,760px);background:#221009}
 .kin{max-width:930px;margin:auto;background:#fff9ee;border:1px solid #c89352;outline:1px solid #c89352;outline-offset:5px;padding:clamp(26px,5vw,56px) 4%;font:500 clamp(17px,2vw,22px)/1.42 var(--ser)}

@@ -161,7 +161,7 @@ for(let copy=0;copy<2;copy++)snaps.forEach((btn,i)=>{
  let clone=btn.cloneNode(true);clone.tabIndex=-1;clone.setAttribute('aria-hidden','true');
  clone.onclick=btn.onclick;photos.append(clone)
 });
-portrait.onclick=()=>{album(1);showDialog(lightbox)};
+portrait.onclick=()=>snaps[2].click();
 const paintedArch=$('.toran img'),cards=$$('.ticket');
 const revealItems=$$('.reveal').map(el=>({el,sign:el.classList.contains('ticket')?(cards.indexOf(el)%2?1:-1):0}));
 let hover=false,suspended=false;
